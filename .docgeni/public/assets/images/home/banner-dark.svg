@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 400" width="1200" height="400" preserveAspectRatio="xMidYMid slice" role="img" aria-label="NG-NICE">
+    <defs>
+        <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+            <stop offset="0" stop-color="#12101c" />
+            <stop offset="0.55" stop-color="#0f0f11" />
+            <stop offset="1" stop-color="#160f18" />
+        </linearGradient>
+        <radialGradient id="violet" cx="0.5" cy="0.5" r="0.5">
+            <stop offset="0" stop-color="#a855f7" stop-opacity="0.32" />
+            <stop offset="1" stop-color="#a855f7" stop-opacity="0" />
+        </radialGradient>
+        <radialGradient id="pink" cx="0.5" cy="0.5" r="0.5">
+            <stop offset="0" stop-color="#f472d6" stop-opacity="0.3" />
+            <stop offset="1" stop-color="#f472d6" stop-opacity="0" />
+        </radialGradient>
+        <radialGradient id="blue" cx="0.5" cy="0.5" r="0.5">
+            <stop offset="0" stop-color="#4f7dff" stop-opacity="0.22" />
+            <stop offset="1" stop-color="#4f7dff" stop-opacity="0" />
+        </radialGradient>
+        <pattern id="grid" width="44" height="44" patternUnits="userSpaceOnUse">
+            <path d="M44 0H0V44" fill="none" stroke="#ffffff" stroke-opacity="0.05" stroke-width="1" />
+        </pattern>
+    </defs>
+    <rect width="1200" height="400" fill="url(#bg)" />
+    <rect width="1200" height="400" fill="url(#grid)" />
+    <ellipse cx="120" cy="20" rx="440" ry="260" fill="url(#violet)" />
+    <ellipse cx="1090" cy="390" rx="440" ry="260" fill="url(#pink)" />
+    <ellipse cx="900" cy="-40" rx="360" ry="200" fill="url(#blue)" />
+    <g opacity="0.45" fill="none" stroke="#c084fc" stroke-opacity="0.35" stroke-width="2">
+        <path d="M1042 262l26 18v30l-26 18-26-18v-30z" />
+        <path d="M132 118l20 14v23l-20 14-20-14v-23z" stroke="#f472d6" stroke-opacity="0.4" />
+    </g>
+</svg>
