@@ -1,6 +1,6 @@
 {
   "name": "site",
-  "version": "0.0.10",
+  "version": "0.0.11",
   "scripts": {
     "start": "docgeni serve --port 7777",
     "build": "docgeni build",
