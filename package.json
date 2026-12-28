@@ -6,12 +6,12 @@
     "start": "docgeni serve --configuration development",
     "build": "ng build",
     "build:prod": "docgeni build",
-    "pub": "yarn build:prod && cp ./package.json ./dist/site && yarn pub:git",
+    "pub": "pnpm build:prod && cp ./package.json ./dist/site && pnpm pub:git",
     "pub:git": "wpm git-publish --source ./dist/site --name site-builds --organization ngnice",
     "test": "ng test",
     "lint": "ng lint",
     "e2e": "ng e2e",
-    "preinstall": "node scripts/check-yarn.js"
+    "preinstall": "node scripts/check-pnpm.js"
   },
   "private": true,
   "dependencies": {
