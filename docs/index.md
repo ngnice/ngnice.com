@@ -2,13 +2,16 @@
 title: 首页
 hero:
   title: NG-NICE
-  description: 努力打造成为 Angular 开发者提供优质内容的平台
-  backgroundColor: "#f5f6f8"
+  description: 为 Angular 开发者提供优质内容的社区站点，覆盖入门、依赖注入、模板、RxJS 与最佳实践
+  banner:
+    - ./assets/images/home/banner-light.svg
+    - ./assets/images/home/banner-dark.svg
+  backgroundColor: '#f7f3ff'
   actions:
-    - text: 认识 Angular
-      link: /docs/intro
-      btnShape: round,
-      btnType: outline-primary-light
+    - text: 开始学习
+      link: /docs/getting-started
+      btnShape: round
+      btnType: primary
 features:
   - icon: ./assets/images/feature1.png
     title: 资源推荐
@@ -23,6 +26,8 @@ features:
 
 <alert type="info">努力打造成为 Angular 开发者提供优质内容的平台。</alert>
 
-## 一起加入
+## 关于 NG-NICE
 
-如果你有好的想法和建议同时也想为 Angular 社区贡献力量的可以加入我们（加微信`why520crazy`后拉你进群），让我们一起为 Angular 社区做点贡献吧！
+NG-NICE 由一群 Angular 爱好者维护，内容全部开源在 [GitHub](https://github.com/ngnice/ngnice.com)，
+欢迎一起把中文 Angular 生态做得更好。站内文档涵盖入门教程、依赖注入、模板语法、Angular CLI 与 RxJS，
+遇到问题可以到仓库提 Issue，也欢迎直接提交 PR 完善内容。

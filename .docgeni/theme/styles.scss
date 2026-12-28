@@ -1,0 +1,458 @@
+// NG-NICE 主题样式：继承 Angular 主题，只做增量定制（品牌色 + 首页设计元素）
+// 颜色变量来自 Angular 主题（body.dg-theme-angular）；必须声明在 body 上，
+// 因为自定义属性在声明元素上就会完成 var() 替换，声明在 :root 会丢失暗色主题的值。
+
+body {
+    --ngnice-violet: var(--electric-violet, #8514f5);
+    --ngnice-pink: var(--vivid-pink, #f637e3);
+    --ngnice-brand-gradient: linear-gradient(95deg, var(--ngnice-violet) 0%, var(--ngnice-pink) 100%);
+    // CTA 使用更深的品牌渐变，保证白色文字对比度
+    --ngnice-cta-gradient: linear-gradient(100deg, #5b12b8 0%, #b81a7d 100%);
+    --ngnice-surface: var(--octonary-contrast, #fbfbfb);
+    --ngnice-border: var(--senary-contrast, #e4e3e6);
+    --ngnice-text: var(--primary-contrast, #151417);
+    --ngnice-subtle-text: var(--quaternary-contrast, #746e7c);
+}
+
+// ---------- 首页 Hero ----------
+.dg-home {
+    .dg-hero .dg-hero-launch {
+        .dg-launch-title {
+            // 品牌渐变标题，最抓眼球的视觉焦点
+            padding-bottom: 6px;
+            background-image: var(--ngnice-brand-gradient);
+            background-clip: text;
+            -webkit-background-clip: text;
+            color: transparent;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .dg-launch-description {
+            max-width: 720px;
+            padding: 0 24px;
+            text-align: center;
+            color: var(--ngnice-subtle-text);
+            font-size: 16px;
+        }
+
+        .dg-launch-actions {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            justify-content: center;
+            gap: 12px;
+            padding: 0 24px;
+
+            .dg-launch-action {
+                display: inline-flex;
+                align-items: center;
+                height: 44px;
+                margin-right: 0;
+                padding: 0 26px;
+                border: 1px solid transparent;
+                border-radius: 999px;
+                font-size: 15px;
+                font-weight: 500;
+                transition:
+                    transform 0.18s ease,
+                    box-shadow 0.18s ease,
+                    border-color 0.18s ease,
+                    background 0.18s ease;
+
+                &:hover,
+                &:focus-visible {
+                    transform: translateY(-1px);
+                    text-decoration: none;
+                }
+
+                &.dg-btn-primary {
+                    background: var(--ngnice-cta-gradient);
+                    border-color: transparent;
+                    color: #fff;
+                    box-shadow: 0 12px 26px -14px color-mix(in srgb, var(--ngnice-violet) 70%, transparent);
+
+                    &:hover,
+                    &:focus-visible {
+                        background: var(--ngnice-cta-gradient);
+                        border-color: transparent;
+                        color: #fff;
+                        box-shadow: 0 16px 30px -14px color-mix(in srgb, var(--ngnice-violet) 80%, transparent);
+                    }
+                }
+
+                &.dg-btn-outline-primary-light {
+                    border-color: var(--ngnice-border);
+                    background: color-mix(in srgb, var(--ngnice-surface) 70%, transparent);
+                    color: var(--ngnice-text);
+
+                    &:hover,
+                    &:focus-visible {
+                        border-color: color-mix(in srgb, var(--ngnice-violet) 45%, var(--ngnice-border));
+                        color: var(--ngnice-violet);
+                    }
+                }
+            }
+        }
+    }
+
+    .dg-hero .dg-hero-banner img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+    }
+}
+
+// ---------- 通用区块标题 ----------
+.ngnice-section-title {
+    margin: 0 0 20px;
+    font-size: 24px;
+    font-weight: 600;
+    letter-spacing: -0.2px;
+    color: var(--ngnice-text);
+
+    &--center {
+        margin-bottom: 4px;
+        text-align: center;
+    }
+}
+
+// ---------- 首页快捷入口（home-hero-after 插槽） ----------
+.ngnice-quick-links {
+    max-width: 1120px;
+    margin: 48px auto 24px;
+    padding: 0 24px;
+}
+
+.ngnice-quick-links-grid {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 16px;
+}
+
+.ngnice-quick-link {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    padding: 20px;
+    border: 1px solid var(--ngnice-border);
+    border-radius: 16px;
+    background: var(--ngnice-surface);
+    color: var(--ngnice-text);
+    text-decoration: none;
+    overflow: hidden;
+    transition:
+        transform 0.18s ease,
+        box-shadow 0.18s ease,
+        border-color 0.18s ease;
+
+    // 已访问过的链接也要保持同一套配色：Docgeni 全局的 a:visited 优先级是 (0,1,1)，
+    // 会盖掉单类选择器设置的颜色，这里用字面色显式覆盖（:visited 里不能读自定义属性），
+    // 避免看过 01/02/03 对应文档后卡片文字变蓝、与 04 不一致
+    &:visited {
+        color: #151417; // 等同 --primary-contrast（浅色）
+    }
+
+    &::before {
+        content: '';
+        position: absolute;
+        top: 0;
+        right: 0;
+        left: 0;
+        height: 3px;
+        background: var(--ngnice-brand-gradient);
+        opacity: 0;
+        transition: opacity 0.18s ease;
+    }
+
+    &:hover,
+    &:focus-visible {
+        transform: translateY(-2px);
+        border-color: color-mix(in srgb, var(--ngnice-violet) 40%, var(--ngnice-border));
+        box-shadow: 0 14px 30px -14px color-mix(in srgb, var(--ngnice-violet) 60%, transparent);
+        text-decoration: none;
+
+        &::before {
+            opacity: 1;
+        }
+
+        .ngnice-quick-link-arrow {
+            opacity: 1;
+            transform: translateX(3px);
+        }
+    }
+}
+
+:root[theme='dark'] .ngnice-quick-link:visited {
+    color: #fbfbfb; // 等同 dark 下的 --primary-contrast
+}
+
+.ngnice-quick-link-index {
+    font-family: var(--code-font, 'DM Mono', monospace);
+    font-size: 12px;
+    letter-spacing: 0.14em;
+    color: var(--ngnice-violet);
+}
+
+.ngnice-quick-link-title {
+    font-size: 16px;
+    font-weight: 600;
+    color: var(--ngnice-text);
+}
+
+.ngnice-quick-link-desc {
+    font-size: 13px;
+    line-height: 1.6;
+    color: var(--ngnice-subtle-text);
+}
+
+.ngnice-quick-link-arrow {
+    position: absolute;
+    top: 18px;
+    right: 18px;
+    color: var(--ngnice-violet);
+    opacity: 0.45;
+    transition:
+        opacity 0.18s ease,
+        transform 0.18s ease;
+}
+
+// ---------- 首页特性卡片（home-features-before 插槽 + 内置 features） ----------
+.dg-home .dg-features {
+    max-width: 1120px;
+    margin: 32px auto 64px;
+    padding: 0 24px;
+    grid-gap: 24px;
+
+    .dg-feature {
+        padding: 24px 18px;
+        border: 1px solid var(--ngnice-border);
+        border-radius: 16px;
+        background: var(--ngnice-surface);
+        transition:
+            transform 0.18s ease,
+            box-shadow 0.18s ease,
+            border-color 0.18s ease;
+
+        &:hover {
+            transform: translateY(-2px);
+            border-color: color-mix(in srgb, var(--ngnice-violet) 35%, var(--ngnice-border));
+            box-shadow: 0 14px 30px -16px color-mix(in srgb, var(--ngnice-violet) 55%, transparent);
+        }
+    }
+
+    .dg-feature-title {
+        color: var(--ngnice-text);
+        font-weight: 600;
+    }
+
+    .dg-feature-description {
+        color: var(--ngnice-subtle-text);
+        font-size: 14px;
+    }
+}
+
+// ---------- 参与社区（home-content-after 插槽） ----------
+.ngnice-community {
+    max-width: 1120px;
+    margin: 8px auto 32px;
+    padding: 0 24px;
+}
+
+.ngnice-community-inner {
+    position: relative;
+    overflow: hidden;
+    padding: 40px 36px;
+    border-radius: 24px;
+    background: var(--ngnice-cta-gradient);
+    color: #fff;
+
+    &::after {
+        content: '';
+        position: absolute;
+        top: -60%;
+        right: -10%;
+        width: 420px;
+        height: 420px;
+        border-radius: 50%;
+        background: radial-gradient(circle, rgba(255, 255, 255, 0.28) 0%, rgba(255, 255, 255, 0) 70%);
+        pointer-events: none;
+    }
+
+    h2 {
+        position: relative;
+        margin: 0 0 12px;
+        font-size: 26px;
+        font-weight: 600;
+        color: #fff;
+    }
+
+    p {
+        position: relative;
+        max-width: 640px;
+        margin: 0 0 24px;
+        color: rgba(255, 255, 255, 0.88);
+    }
+
+    code {
+        padding: 2px 6px;
+        border-radius: 6px;
+        background: rgba(255, 255, 255, 0.2);
+        color: #fff;
+    }
+}
+
+.ngnice-community-actions {
+    position: relative;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+}
+
+.ngnice-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    height: 40px;
+    padding: 0 20px;
+    border: 1px solid rgba(255, 255, 255, 0.6);
+    border-radius: 999px;
+    background: rgba(255, 255, 255, 0.14);
+    color: #fff;
+    font-weight: 500;
+    text-decoration: none;
+    transition:
+        background 0.18s ease,
+        transform 0.18s ease;
+
+    // 同上：已访问状态保持按钮自身配色，不跟随全局 a:visited
+    &:visited {
+        color: #fff;
+    }
+
+    &:hover,
+    &:focus-visible {
+        background: rgba(255, 255, 255, 0.26);
+        color: #fff;
+        text-decoration: none;
+        transform: translateY(-1px);
+    }
+
+    &-primary {
+        border-color: #fff;
+        background: #fff;
+        color: #35105a;
+
+        &:visited {
+            color: #35105a;
+        }
+
+        &:hover,
+        &:focus-visible {
+            background: #fff8ff;
+            color: #35105a;
+        }
+    }
+}
+
+// ---------- 品牌色对齐 ----------
+// Docgeni 默认交互主色是蓝色（#6698ff / --bright-blue），Angular 主题的品牌色是紫 → 粉。
+// Angular 主题未覆盖到的链接与强调色在这里统一到品牌紫，避免蓝色与 angular 风格冲突。
+
+body {
+    --ngnice-link: var(--electric-violet, #8514f5);
+    --ngnice-link-hover: var(--vivid-pink, #f637e3);
+}
+
+body.dg-theme-ngnice {
+    // 正文链接（首页正文与文档页）：angular 主题默认给的是 bright-blue，这里换成品牌紫，悬停转粉
+    .dg-doc-content a:not(.header-link):not(.dg-tab-link):not(.dg-example-viewer a):not(.dg-btn),
+    .dg-extra-content a:not(.header-link):not(.dg-example-viewer a):not(.dg-btn),
+    .dg-doc-meta a,
+    .dg-footer a {
+        color: var(--ngnice-link);
+
+        &:hover {
+            color: var(--ngnice-link-hover);
+        }
+    }
+
+    // 提示块：默认强调色是蓝色，改成与 angular 主题 dg-alert-primary 一致的紫粉渐变
+    .dg-alert.dg-alert-info {
+        --alert-accent: var(--electric-violet, #8514f5);
+        --alert-gradient: var(--pink-to-purple-vertical-gradient, linear-gradient(0deg, #f637e3 0%, #8514f5 100%));
+    }
+
+    // 导航下拉菜单：文字用 angular 主文字色，悬停 / 选中用品牌紫
+    .dg-navbar .nav .dg-dropdown-menu .dg-dropdown-item {
+        color: var(--primary-contrast, #151417);
+
+        &:hover,
+        &.active {
+            color: var(--ngnice-link);
+            background: color-mix(in srgb, var(--ngnice-violet) 12%, transparent);
+        }
+    }
+
+    // 上一页 / 下一页、搜索结果、示例操作按钮的悬停主色
+    .dg-pages-link .dg-page-link a:hover {
+        color: var(--ngnice-link);
+        border-color: var(--ngnice-link);
+
+        .dg-page-link-icon {
+            color: var(--ngnice-link);
+        }
+    }
+
+    .dg-search-container .search-results-container .search-result:hover,
+    .dg-example-viewer .dg-example-viewer-actions .action-item:hover {
+        color: var(--ngnice-link);
+    }
+
+    // 外观切换与语言切换菜单的选中项
+    .dg-appearance-switcher .themes-menu .theme.active,
+    .dg-locales-selector .locales-menu .locale.active {
+        color: var(--ngnice-link);
+        background: color-mix(in srgb, var(--ngnice-violet) 10%, transparent);
+    }
+}
+
+// ---------- 响应式 ----------
+@media (max-width: 1023px) {
+    .ngnice-quick-links-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+
+@media (max-width: 767px) {
+    .ngnice-section-title {
+        font-size: 20px;
+    }
+
+    .ngnice-quick-links {
+        margin-top: 32px;
+        padding: 0 20px;
+    }
+
+    .ngnice-quick-links-grid {
+        grid-template-columns: minmax(0, 1fr);
+    }
+
+    .dg-home .dg-features {
+        margin-bottom: 40px;
+        padding: 0 20px;
+        grid-gap: 16px;
+    }
+
+    .ngnice-community {
+        padding: 0 20px;
+    }
+
+    .ngnice-community-inner {
+        padding: 28px 20px;
+
+        h2 {
+            font-size: 20px;
+        }
+    }
+}
