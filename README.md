@@ -6,5 +6,5 @@ Strive to be Angular learning indicator.
 
 ```bash
 pnpm install
-pnpm start // open http://localhost:7777
+pnpm start # open http://localhost:7777
 ```

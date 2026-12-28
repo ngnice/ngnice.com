@@ -1,2 +1,4 @@
-<div *ngIf="found">我是一只🐱，你怎么这么快就找到我了。</div>
+@if (found) {
+    <div>我是一只🐱，你怎么这么快就找到我了。</div>
+}
 <button (click)="findCat()">开始找猫猫</button>

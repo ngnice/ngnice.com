@@ -1,18 +1,16 @@
-import { Component, OnInit } from '@angular/core';
+import { ChangeDetectionStrategy, Component } from '@angular/core';
 
 @Component({
     selector: 'example-if',
     templateUrl: './if.component.html',
+    standalone: true,
+    changeDetection: ChangeDetectionStrategy.OnPush,
     host: {
         class: 'live-example'
     }
 })
-export class AppIfComponent implements OnInit {
+export class AppIfComponent {
     found = false;
-
-    constructor() {}
-
-    ngOnInit(): void {}
 
     findCat() {
         this.found = true;

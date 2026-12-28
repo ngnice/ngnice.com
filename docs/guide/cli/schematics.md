@@ -147,7 +147,7 @@ export default function MySchematic(options: any) {
 A few things from this example:
 
 1. The function receives the list of options from the tooling.
-1. It returns a [`Rule`](src/engine/interface.ts#L73), which is a transformation from a `Tree` to another `Tree`.
+1. It returns a [`Rule`](https://github.com/angular/angular-cli/blob/master/packages/angular_devkit/schematics/src/engine/interface.ts#L73), which is a transformation from a `Tree` to another `Tree`.
 
 ## Templating
 A simplified example of a Schematics which creates a file containing a new Class, using an option to determine its name:
