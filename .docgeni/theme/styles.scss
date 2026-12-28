@@ -334,6 +334,68 @@ body {
     }
 }
 
+// ---------- 品牌色对齐 ----------
+// Docgeni 默认交互主色是蓝色（#6698ff / --bright-blue），Angular 主题的品牌色是紫 → 粉。
+// Angular 主题未覆盖到的链接与强调色在这里统一到品牌紫，避免蓝色与 angular 风格冲突。
+
+body {
+    --ngnice-link: var(--electric-violet, #8514f5);
+    --ngnice-link-hover: var(--vivid-pink, #f637e3);
+}
+
+body.dg-theme-ngnice {
+    // 正文链接（首页正文与文档页）：angular 主题默认给的是 bright-blue，这里换成品牌紫，悬停转粉
+    .dg-doc-content a:not(.header-link):not(.dg-tab-link):not(.dg-example-viewer a):not(.dg-btn),
+    .dg-extra-content a:not(.header-link):not(.dg-example-viewer a):not(.dg-btn),
+    .dg-doc-meta a,
+    .dg-footer a {
+        color: var(--ngnice-link);
+
+        &:hover {
+            color: var(--ngnice-link-hover);
+        }
+    }
+
+    // 提示块：默认强调色是蓝色，改成与 angular 主题 dg-alert-primary 一致的紫粉渐变
+    .dg-alert.dg-alert-info {
+        --alert-accent: var(--electric-violet, #8514f5);
+        --alert-gradient: var(--pink-to-purple-vertical-gradient, linear-gradient(0deg, #f637e3 0%, #8514f5 100%));
+    }
+
+    // 导航下拉菜单：文字用 angular 主文字色，悬停 / 选中用品牌紫
+    .dg-navbar .nav .dg-dropdown-menu .dg-dropdown-item {
+        color: var(--primary-contrast, #151417);
+
+        &:hover,
+        &.active {
+            color: var(--ngnice-link);
+            background: color-mix(in srgb, var(--ngnice-violet) 12%, transparent);
+        }
+    }
+
+    // 上一页 / 下一页、搜索结果、示例操作按钮的悬停主色
+    .dg-pages-link .dg-page-link a:hover {
+        color: var(--ngnice-link);
+        border-color: var(--ngnice-link);
+
+        .dg-page-link-icon {
+            color: var(--ngnice-link);
+        }
+    }
+
+    .dg-search-container .search-results-container .search-result:hover,
+    .dg-example-viewer .dg-example-viewer-actions .action-item:hover {
+        color: var(--ngnice-link);
+    }
+
+    // 外观切换与语言切换菜单的选中项
+    .dg-appearance-switcher .themes-menu .theme.active,
+    .dg-locales-selector .locales-menu .locale.active {
+        color: var(--ngnice-link);
+        background: color-mix(in srgb, var(--ngnice-violet) 10%, transparent);
+    }
+}
+
 // ---------- 响应式 ----------
 @media (max-width: 1023px) {
     .ngnice-quick-links-grid {
