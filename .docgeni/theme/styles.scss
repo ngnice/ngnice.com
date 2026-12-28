@@ -146,6 +146,13 @@ body {
         box-shadow 0.18s ease,
         border-color 0.18s ease;
 
+    // 已访问过的链接也要保持同一套配色：Docgeni 全局的 a:visited 优先级是 (0,1,1)，
+    // 会盖掉单类选择器设置的颜色，这里用字面色显式覆盖（:visited 里不能读自定义属性），
+    // 避免看过 01/02/03 对应文档后卡片文字变蓝、与 04 不一致
+    &:visited {
+        color: #151417; // 等同 --primary-contrast（浅色）
+    }
+
     &::before {
         content: '';
         position: absolute;
@@ -176,6 +183,10 @@ body {
     }
 }
 
+:root[theme='dark'] .ngnice-quick-link:visited {
+    color: #fbfbfb; // 等同 dark 下的 --primary-contrast
+}
+
 .ngnice-quick-link-index {
     font-family: var(--code-font, 'DM Mono', monospace);
     font-size: 12px;
@@ -186,6 +197,7 @@ body {
 .ngnice-quick-link-title {
     font-size: 16px;
     font-weight: 600;
+    color: var(--ngnice-text);
 }
 
 .ngnice-quick-link-desc {
@@ -313,6 +325,11 @@ body {
         background 0.18s ease,
         transform 0.18s ease;
 
+    // 同上：已访问状态保持按钮自身配色，不跟随全局 a:visited
+    &:visited {
+        color: #fff;
+    }
+
     &:hover,
     &:focus-visible {
         background: rgba(255, 255, 255, 0.26);
@@ -325,6 +342,10 @@ body {
         border-color: #fff;
         background: #fff;
         color: #35105a;
+
+        &:visited {
+            color: #35105a;
+        }
 
         &:hover,
         &:focus-visible {
