@@ -1,7 +1,10 @@
-// docgeni
-$dg-primary: #3f51b5; // #1976d2;
-// $dg-navbar-background-angular: #3f51b5;
 @use '@docgeni/template/styles/index.scss';
+
+:root {
+    --dg-primary: #3f51b5;
+    --dg-primary-light: #3f51b5;
+    --dg-link-color: #3f51b5;
+}
 
 .live-example {
     display: block;

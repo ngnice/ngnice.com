@@ -1,12 +1,14 @@
 module.exports = {
-    heads: [],
-    mode: 'full',
     title: 'ngnice',
+    description: 'NG-NICE 是个为 Angular 开发者提供优质的内容（包括学习资料，类库推荐）的平台',
     logoUrl: 'assets/images/new-logo.png',
-    siteProjectName: 'site',
-    // theme: 'angular',
     repoUrl: 'https://github.com/ngnice/ngnice.com',
-    footer: 'Open-source MIT Licensed | Copyright © 2020-present Powered by ngnice',
+    outputDir: 'dist/site',
+    themeConfig: {
+        layout: 'site',
+        navbar: true,
+        footer: 'Open-source MIT Licensed | Copyright © 2020-present Powered by ngnice'
+    },
     navs: [
         null,
         {

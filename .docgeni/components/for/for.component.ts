@@ -1,13 +1,15 @@
-import { Component, OnInit } from '@angular/core';
+import { ChangeDetectionStrategy, Component } from '@angular/core';
 
 @Component({
     selector: 'example-for',
     templateUrl: './for.component.html',
+    standalone: true,
+    changeDetection: ChangeDetectionStrategy.OnPush,
     host: {
         class: 'live-example'
     }
 })
-export class AppForComponent implements OnInit {
+export class AppForComponent {
     items = [
         {
             id: 1,
@@ -22,7 +24,4 @@ export class AppForComponent implements OnInit {
             title: '优秀的前端工程师和框架无关，但是 Angular 会让你更快的成为优秀前端工程师!'
         }
     ];
-    constructor() {}
-
-    ngOnInit(): void {}
 }
